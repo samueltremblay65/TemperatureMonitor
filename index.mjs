@@ -52,6 +52,8 @@ function getCurrentHour() {
 }
 
 function updateExtremes() {
+    if(current == null) return;
+    
     if(low == null) low = current;
     if(high == null) high = current;
 
@@ -224,7 +226,7 @@ app.get('/daily', async (req, res) => {
     }
 });
 
-app.get('/solar', verifyESP32, handleSolarData);
+app.get('/solar/data', verifyESP32, handleSolarData);
 
 async function handleSolarData(req, res) {
     console.log(req.json);
@@ -245,6 +247,7 @@ async function handleTemperature(req, res) {
         return res.status(400).send('Invalid temperature');
     }
 
+    if(temperature == "NaN") current = null;
     current = temperature;
     updateExtremes();
 
@@ -545,7 +548,7 @@ try {
     await fillDailyData();
     await getDailyData();
 
-    current = hourlyData[hourlyData.length - 1].temperature;
+    if(hourlyData.length > 0) current = hourlyData[hourlyData.length - 1].temperature;
     updateExtremes();
 
     app.listen(PORT, '0.0.0.0', () => {

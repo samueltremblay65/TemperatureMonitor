@@ -16,7 +16,7 @@
     <div class="flex">
         <div class="number-container">
             <h2>Temperature</h2>
-            <h3 id="current"><%= temperature %>°C</h3>
+            <h3 id="current"><%= temperature != null && !isNaN(temperature) ? temperature + '°C' : 'NONE' %></h3>
         </div>
 
         <div class="number-container">

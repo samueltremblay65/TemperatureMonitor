@@ -28,6 +28,11 @@ body {
     align-items: center;
 }
 
+.no-reading {
+    font-size: 14px;
+    color: #888;
+}
+
 .number-container {
     flex: 1;
     min-width: 0;

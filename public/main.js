@@ -23,20 +23,23 @@ async function getTemperature(url) {
     }
 }
 
-function setLow() {    
+function setLow() {
     if(low == null || low == undefined || low == "null") low = temperature;
     if(temperature < low) low = temperature;
 
-    if(hourlyRows.length == 0) return;
+    if(hourlyRows.length != 0) {
+        hourlyRows.forEach(row => {
+            if(row.temperature < low) low = row.temperature;
+        });
+    };
 
-    hourlyRows.forEach(row => {
-        if(row.temperature < low) low = row.temperature;
-    });
-    lowDisplay.innerHTML = low + "°C";
+    if(isNaN(low)) lowDisplay.innerHTML = "NONE";
+    else lowDisplay.innerHTML = low + "°C";
 }
 
 function update() {
-    tempDisplay.innerHTML = temperature + "°C";
+    if(isNaN(temperature)) tempDisplay.innerHTML = "NONE";
+    else tempDisplay.innerHTML = temperature + "°C";
     setLow();
 }
 
@@ -258,6 +261,8 @@ else {
 const TEMPERATURE_URL = (debug != null && debug) ? 
     "http://localhost:3000/current" : 
     "https://temperaturemonitor.onrender.com/current";
+
+update();
 
 setInterval(() => {
     getTemperature(TEMPERATURE_URL);
