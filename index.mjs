@@ -226,7 +226,7 @@ app.get('/daily', async (req, res) => {
     }
 });
 
-app.get('/solar/data', verifyESP32, handleSolarData);
+app.get('/solar/data', handleSolarData);
 
 async function handleSolarData(req, res) {
     console.log(req.json);
