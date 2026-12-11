@@ -248,6 +248,11 @@ async function handleTemperature(req, res) {
     }
 
     if(temperature == "NaN") current = null;
+
+    if(current == null) console.error("Received null temperature reading from server");
+    else console.log("Received temperature: " + current + "°C");
+    
+
     current = temperature;
     updateExtremes();
 

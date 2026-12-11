@@ -44,7 +44,6 @@ function update() {
 }
 
 function generateDailyLabels(days) {
-    console.log(days);
     labels = [];
     const date = new Date();
     date.setDate(date.getDate() - days + 1);
