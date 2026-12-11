@@ -229,7 +229,7 @@ app.get('/daily', async (req, res) => {
 app.get('/solar/data', handleSolarData);
 
 async function handleSolarData(req, res) {
-    console.log(req.json);
+    console.log('Query Params:', req.query);
     res.sendStatus(200);
 }
 
