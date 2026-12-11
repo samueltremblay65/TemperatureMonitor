@@ -41,8 +41,9 @@
 <script>
     const dailyRows = <%- JSON.stringify(dailyData) %>
     const hourlyRows = <%- JSON.stringify(hourlyData) %>
-    let low = <%- JSON.stringify(low ?? null) %>;
+    let low = Number(<%- JSON.stringify(low ?? null) %>);
     const debug = Number(<%- JSON.stringify(debug) %>);
+    let temperature = Number(<%- JSON.stringify(temperature ?? null) %>);
 </script>
 <script src="/main.js"></script>
 </html>

@@ -1,8 +1,6 @@
 let tempDisplay = document.getElementById("current");
 let lowDisplay = document.getElementById("low");
 
-let temperature;
-
 async function getTemperature(url) {
     try {
         const response = await fetch(url);

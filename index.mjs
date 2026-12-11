@@ -553,7 +553,10 @@ try {
     await fillDailyData();
     await getDailyData();
 
+    console.log(hourlyData);
+
     if(hourlyData.length > 0) current = hourlyData[hourlyData.length - 1].temperature;
+
     updateExtremes();
 
     app.listen(PORT, '0.0.0.0', () => {
