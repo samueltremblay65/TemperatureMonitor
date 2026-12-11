@@ -229,8 +229,8 @@ app.get('/daily', async (req, res) => {
 app.get('/solar/data', handleSolarData);
 
 async function handleSolarData(req, res) {
-    console.log('Query Params:', req.query);
-    res.sendStatus(200);
+    console.log('Solar request received:', req.query);
+    res.status(200).send('OK');
 }
 
 app.get('/temperature', verifyESP32, handleTemperature);
